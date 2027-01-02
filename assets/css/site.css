@@ -43,7 +43,7 @@ button{display:none}
 .copy{padding-bottom:5vw}
 .label{gap:10px;text-transform:uppercase;font-size:12px;letter-spacing:.17em;font-weight:600;color:#806536}
 .label svg{width:19px}
-.hero h1{margin:26px 0 24px;font-size:min(5.85vw,83px);line-height:1.04}
+.hero h1{margin:26px 0 24px;font-size:min(5.05vw,71px);line-height:1.04}
 .hero h1 em{font-size:.9em}
 .copy p{max-width:488px;width:89%;font-size:clamp(16px,1.3vw,19px);line-height:1.68;color:#f2f1e9}
 .actions{gap:32px;margin-top:35px}
@@ -105,7 +105,7 @@ footer .wrap{flex-wrap:wrap;gap:35px}
 .wrap{width:88%}.bar{height:87px}.logo{width:124px;height:78px}.topbtn{font-size:13px;padding:8px 12px}.topbtn span{display:none}.topbtn svg{margin-right:5px;width:18px}button{margin-right:-10px;margin-left:4px}
 nav{left:-7%;width:114%}
 .hero,.split,.steps>div:last-child,.places{display:block}
-.hero{padding-top:42px}.hero h1{font-size:min(10.8vw,64px);margin:19px 0}.hero h1 em{font-size:.94em}
+.hero{padding-top:42px}.hero h1{font-size:min(8.85vw,60px);margin:19px 0}.hero h1 em{font-size:.94em}
 .label{font-size:10px;letter-spacing:.13em;gap:6px}.copy p{width:100%;margin:0 auto;max-width:450px}
 .copy{text-align:center;padding-bottom:46px}.copy .label,.actions{justify-content:center}
 .actions{align-items:center;margin-top:22px;gap:12px}.actions .btn{padding:13px 23px}
@@ -182,4 +182,25 @@ button.preferences{color:var(--paper);border:none;padding:0;text-decoration:unde
   .consent:not([hidden]){display:block;padding:14px 16px}
   .consent div{margin-top:10px}
   .consent button{flex:1}
+}
+
+.approach-intro{border-bottom:1px solid var(--line)}
+.approach{position:relative;border:0}
+.approach summary{font:inherit;padding:0;gap:9px;justify-content:flex-start}
+.approach summary:after,.approach[open] summary:after{
+  content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+.approach[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.approach summary:hover,.approach[open] summary,.approach:has([aria-current]) summary{color:var(--gold)}
+.approach>div{
+  display:grid;position:absolute;top:calc(100% + 12px);left:-18px;
+  background:var(--green);padding:8px;border:1px solid #ebcc9650;
+  border-radius:12px;box-shadow:0 8px 24px #18251035;width:max-content;
+}
+.approach a{padding:10px 12px}
+.approach a[aria-current]:after{display:none}
+@media(max-width:950px){
+  nav.open{max-height:calc(100dvh - 106px);overflow:auto}
+  .approach>div{position:static;box-shadow:none;border:0;font-size:16px;padding:6px 0 0}
 }
