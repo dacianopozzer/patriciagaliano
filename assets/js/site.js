@@ -1,15 +1,30 @@
 const toggle = document.querySelector('header button');
 const nav = document.querySelector('#nav');
+const approach = nav.querySelector('.approach');
 function setMenu(open) {
+  if (!open) approach.open = false;
   toggle.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);
 }
-toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+toggle.addEventListener('click', () => {
+  const open = !nav.classList.contains('open');
+  setMenu(open);
+  if (open) nav.querySelector('a').focus();
+});
 document.addEventListener('click', event => {
-  if (!toggle.contains(event.target)) setMenu(false);
+  if (!approach.contains(event.target)) approach.open = false;
+  if (!toggle.contains(event.target) && !nav.contains(event.target)) setMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!approach.contains(event.target)) approach.open = false;
+  if (!nav.contains(event.target) && event.target !== toggle) setMenu(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
+  if (event.key !== 'Escape') return;
+  if (approach.open) {
+    approach.open = false;
+    approach.querySelector('summary').focus();
+  } else if (nav.classList.contains('open')) {
     setMenu(false);
     toggle.focus();
   }
@@ -108,6 +123,6 @@ if (location.hostname === 'patigaliano.com.br' && !document.querySelector('meta[
     if (name) gtag('event', name, fields);
   }, true);
   document.addEventListener('toggle', event => {
-    if (enabled && event.target.matches('details[open]')) gtag('event', 'faq_open', {send_to:measurement});
+    if (enabled && event.target.matches('main details[open]')) gtag('event', 'faq_open', {send_to:measurement});
   }, true);
 }
